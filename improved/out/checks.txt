@@ -1,0 +1,28 @@
+MAIN NUMBER, threshold 20, all targets, both crawls: ours 784, paper 543
+FAILED (a) within 4 percent of 543
+FAILED (b) at least 90 percent of the authors' posted list of 543 sellers are among ours: 401 (784 sellers, 73.8 percent of the posted list)
+       ours that are not in the posted list: 383
+
+TABLE 2: sellers and products, ours and printed
+       lowest  threshold 10: sellers 921 (726), products 631 (544)
+       lowest  threshold 20: sellers 569 (426), products 483 (408)
+       amazon  threshold 10: sellers 445 (297), products 356 (277)
+       amazon  threshold 20: sellers 287 (176), products 253 (183)
+       second  threshold 10: sellers 985 (721), products 578 (494)
+       second  threshold 20: sellers 596 (425), products 453 (370)
+       total   threshold 10: sellers 1269 (918), products 815 (678)
+       total   threshold 20: sellers 784 (543), products 642 (513)
+       detected, percent of all 29720 sellers: 2.6 (paper 2.4); of the 2143 sellers with 20 or more changes: 37 (paper 38)
+       the 142 posted sellers that ours lacks: 72 with 20 or more changes and a correlation below 0.7, 34 with 10 to 19 changes, 36 with fewer or with no offer in the periods used
+
+TESTS THAT MUST MISS THE RULE
+passed T1 threshold 10                          1269 sellers, 80.3 percent of the posted list
+passed T2 only Amazon's price as target         287 sellers, 29.8 percent of the posted list
+passed T3 correlation of 0.5                    1160 sellers, 80.5 percent of the posted list
+passed T4 target prices of another product      216 sellers, 15.8 percent of the posted list
+
+VARIANTS, never swapped in
+       V1 the whole file of Crawl1, from 3 August    896 sellers, 83.4 percent of the posted list
+       V2 item price without shipping                625 sellers, 55.1 percent of the posted list
+       V3 changes that stay for two samples          672 sellers, 66.7 percent of the posted list
+       V4 lowest price with the seller himself       905 sellers, 75.7 percent of the posted list

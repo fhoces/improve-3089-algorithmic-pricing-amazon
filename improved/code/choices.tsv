@@ -1,0 +1,12 @@
+choice	taken	place in the paper	what another choice gives (paper: 543)
+Price	item price plus shipping; offers without a price are left out	p. 1342, and the README of the data	item price alone: 625 sellers
+Period of the first crawl	from 15 September 2014, the first day that the paper states	p. 1342	the whole posted file, from 3 August: 896
+Products	all products of the posted files (1,180 and 987)	the paper names 837 and 1,000 and gives no list	not known
+More than one offer of a seller for a product at one moment	the lowest total price	not stated	the first one listed: 773; the last: 737; the highest: 727
+Target prices	over the other sellers at the same moment, Amazon included	p. 1344	with the seller himself: 905
+Two others at the same lowest price	the second lowest price equals the lowest	not stated	not varied
+Moments without a rival	left out of that comparison	not stated	not varied
+Similarity	Spearman, ties at average ranks, p value from the t distribution	p. 1344 names Spearman, 0.7 and 0.05	correlation of 0.5: 1,160 sellers
+Price change	the total price differs from the one at the seller's last sample	p. 1345 defines the threshold, not the count	only changes that stay for two samples: 672
+Short price jitters	used as observed	p. 1342 describes them and does not say that they are removed	see the line above: 672
+Merging the crawls	each crawl alone, then the sellers are pooled by id	p. 1345	none

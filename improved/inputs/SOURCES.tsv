@@ -1,0 +1,2 @@
+file	address	date	sha256	note
+amazon_data.tar.gz	https://personalization.ccs.neu.edu/static/archive/amazon_data.tar.gz	2026-12-18	e966dad169d43adf65afc2c453f703546526887aa5ec1a77e4ec64472f9a43cd	the authors' data, 0.9 GB, linked on https://personalization.ccs.neu.edu/Projects/Amazon/ ; no licence stated

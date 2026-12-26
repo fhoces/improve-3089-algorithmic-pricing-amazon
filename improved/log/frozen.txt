@@ -1,0 +1,33 @@
+FROZEN Fri Dec 25 16:58:18 PST 2026, before any correlation and before any count of detected sellers was computed.
+Study 3089, "An Empirical Analysis of Algorithmic Pricing on Amazon Marketplace" (Chen, Mislove and Wilson, WWW 2016). Page numbers are the printed ones.
+
+MAIN NUMBER: 543 sellers detected as using algorithmic pricing, change threshold 20, all targets, both crawls together (Table 2, p. 1344; also p. 1339 and 1340).
+
+MATCH RULE. Both must hold:
+ (a) our number of sellers is within 4 percent of 543 (522 to 564);
+ (b) at least 90 percent of the 543 sellers of the authors' posted list (susp_sids_all_with_amazon.txt) are among ours.
+ (b) is there because a count alone could agree by chance. If (a) holds and (b) does not, or the other way round, it is a miss, and is reported as "in part".
+OTHER NUMBERS, reported and not decisive: the other 15 cells of Table 2 (sellers and products; three targets and the total; thresholds 10 and 20), the share of all sellers (2.4 percent) and of sellers with
+ 20 or more changes (38 percent), both p. 1345.
+
+INPUTS: amazon_data.tar.gz of the authors (http://personalization.ccs.neu.edu, their project page on price discrimination; sha256 e966dad169d43adf65afc2c453f703546526887aa5ec1a77e4ec64472f9a43cd): crawl1.txt, crawl2.txt (one row for each
+ offer of a seller for a product at one moment), and susp_sids_all_with_amazon.txt, which is used only for rule (b), never by the detection.
+
+METHOD (Section 5.1, p. 1344 and 1345) AND CHOICES
+ 1 Price = item price plus shipping (p. 1342, "total price"). Rows with item price 0 or shipping -1 are left out, as the README of the data advises.
+ 2 Period: Crawl1 from 15 September 2014, 00:00 UTC, the first day that the paper states. The posted file begins on 3 August 2014 and has gaps before September. Crawl2: all rows.
+   OPEN: the paper names 837 products in Crawl1 and the file holds 1,180; it names 1,000 in Crawl2 and the file holds 987. No column tells which 837. All products of the file are used.
+ 3 A sample = one product at one time stamp. A seller with more than one offer in a sample is taken at his lowest total price. (Not in the paper.)
+ 4 For a seller s and a product r, the series runs over the samples of r in which s has an offer. The lowest and the second lowest price are taken over the OTHER sellers in the same sample, one price for each seller, Amazon included; two
+   sellers at the same lowest price make the second lowest equal to the lowest. Samples without another seller (or, for the second lowest, without two others) are left out of that comparison only. Amazon's price: samples in which both have an offer.
+ 5 Similarity: Spearman's rank correlation, ties at average ranks; two-sided p value from the t distribution, n - 2 degrees of freedom. A series that never changes has no correlation. Candidate: rho >= 0.7 and p <= 0.05.
+ 6 Price changes: the number of samples in which the total price of s differs from his price in the sample before (samples in which s is absent are skipped), over the whole series of (s, r). Kept: 20 or more (10 or more).
+ 7 A seller is detected when at least one product is kept for at least one target. The two crawls are treated apart and the lists are merged by seller id. Amazon can be detected, against the first two targets.
+ 8 Prices are used as observed: no smoothing of the short "jitters" that the paper describes on p. 1342.
+ 9 Shares of p. 1345: all sellers = distinct sellers with a usable price in the periods of 2; sellers with 20 or more changes for at least one product.
+
+VARIANTS, set now, never swapped in: V1 whole Crawl1 file; V2 item price without shipping; V3 a single change counts only when the new price stays for two samples (no jitter); V4 the lowest price including s himself.
+TESTS THAT MUST MISS THE RULE: T1 threshold 10; T2 only the target Amazon; T3 rho >= 0.5; T4 target prices of another product at random (seed 3089), same length.
+
+LEVEL EXPECTED: 7 when it matches: the rows are the offers as the authors' crawler saw them, not a result. 5 when it misses.
+ALREADY SEEN: all printed numbers; the posted list has 543 lines, one of them "amazon"; counts of rows, products, sellers and samples by day in the crawl files; the shares of rows with no price. No series, no correlation, no number of changes.

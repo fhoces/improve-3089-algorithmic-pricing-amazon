@@ -1,0 +1,10 @@
+crawl1: 1180 products, 22013 sellers, 1849 of them with 20 or more changes; detected 620 sellers (2.8 percent of all, 34 percent of the active) on 457 products; 275 of them are in the posted list
+        posted sellers that appear in this crawl: 459
+crawl2: 987 products, 11286 sellers, 476 of them with 20 or more changes; detected 211 sellers (1.9 percent of all, 44 percent of the active) on 218 products; 171 of them are in the posted list
+        posted sellers that appear in this crawl: 389
+posted sellers with no offer in the periods used: 5; of them in the file of the first crawl, before 15 September 2014: 5
+detected in both crawls: 47
+the printed 543 sellers and 2.4 percent mean about 22600 sellers in all; the posted files hold 29720
+repeated offers of a seller, the first one instead of the lowest: 773 sellers, 73.5 percent of the posted list
+repeated offers of a seller, the last one instead of the lowest: 737 sellers, 72.0 percent of the posted list
+repeated offers of a seller, the highest one instead of the lowest: 727 sellers, 71.5 percent of the posted list
