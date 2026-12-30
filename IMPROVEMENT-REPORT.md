@@ -5,8 +5,8 @@
 | Study | An Empirical Analysis of Algorithmic Pricing on Amazon Marketplace |
 | Authors | Le Chen, Alan Mislove and Christo Wilson, 2016 |
 | Version used | Proceedings of the 25th International Conference on World Wide Web, pp. 1339-1349, https://doi.org/10.1145/2872427.2883089 |
-| Census score before | 4 of 7: code not published. The authors posted the crawled prices and the list of detected sellers |
-| Census score after | 5 of 7: code written by the census project runs from the posted prices, and the main number does not come out; mark "our code" |
+| Census score before | 3 of 6: code not published. The authors posted the crawled prices and the list of detected sellers |
+| Census score after | 4 of 6: code written by the census project runs from the posted prices, and the main number does not come out; mark "our code" |
 | Date | 25 December 2026 |
 | Done by | Claude Opus 5.6 (search, code, checks, report, and a second check by a separate agent), under the census project's improvement protocol |
 | Cost | 3.41 dollars at API list prices: 1.14 for the searches, the code and its checks and 2.27 for the second check and this repository |
